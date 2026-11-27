@@ -4,7 +4,7 @@ import { filterCourses, getCourseStats } from "../utils/courseStats";
 import CourseForm from "../components/CourseForm";
 import StatsSection from "../components/StatsSection";
 import CourseList from "../components/CourseList";
-import Header from "../components/Header";
+import Sidebar from "../components/Sidebar";
 
 export default function Dashboard({ user, onLogout }) {
   const [search, setSearch] = useState("");
@@ -30,14 +30,17 @@ export default function Dashboard({ user, onLogout }) {
   const { overallProgress, completedCourses } = getCourseStats(courses);
 
   return (
-    <>
-      <Header
-        search={search}
-        setSearch={setSearch}
-        user={user}
-        handleLogout={onLogout}
-      />
+    <div className="dashboard-layout">
+      <Sidebar user={user} onLogout={onLogout} />
       <main className="dashboard">
+        <input
+          className="search"
+          type="search"
+          aria-label="Search courses"
+          placeholder="Search for a course..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
         <StatsSection
           courses={courses}
           overallProgress={overallProgress}
@@ -71,6 +74,6 @@ export default function Dashboard({ user, onLogout }) {
           />
         </div>
       </main>
-    </>
+    </div>
   );
 }
