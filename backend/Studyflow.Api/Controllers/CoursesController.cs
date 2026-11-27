@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+using Studyflow.Api.Repositories;
 using Studyflow.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
@@ -11,11 +11,11 @@ namespace Studyflow.Api.Controllers
     [ApiController]
     public class CoursesController : ControllerBase
     {
-        private readonly AppDbContext _context;
+        private readonly ICourseRepository _courseRepository;
 
-        public CoursesController(AppDbContext context)
+        public CoursesController(ICourseRepository courseRepository)
         {
-            _context = context;
+            _courseRepository = courseRepository;
         }
 
         private string? GetUserId()
@@ -31,9 +31,7 @@ namespace Studyflow.Api.Controllers
             var userId = GetUserId();
             if (userId is not null)
             {
-                return await _context.Courses
-                    .Where(course => course.UserId == userId)
-                    .ToListAsync();   
+                return await _courseRepository.GetCoursesAsync(userId);
             }
             else return Unauthorized();
         }
@@ -45,11 +43,7 @@ namespace Studyflow.Api.Controllers
             var userId = GetUserId();
             if (userId is not null)
             {
-                var course = await _context.Courses
-                    .FirstOrDefaultAsync(course =>
-                        course.Id == id &&
-                        course.UserId == userId
-                    );
+                var course = await _courseRepository.GetCourseAsync(id, userId);
 
                 if (course == null)
                 {
@@ -74,23 +68,11 @@ namespace Studyflow.Api.Controllers
             var userId = GetUserId();
             if (userId is not null)
             {
-                var existingCourse = await _context.Courses
-                    .FirstOrDefaultAsync(existing =>
-                        existing.Id == id &&
-                        existing.UserId == userId
-                    );
-
-                if (existingCourse == null)
+                var updated = await _courseRepository.UpdateCourseAsync(course, userId);
+                if (!updated)
                 {
                     return NotFound();
                 }
-
-                existingCourse.Title = course.Title;
-                existingCourse.Notes = course.Notes;
-                existingCourse.Difficulty = course.Difficulty;
-                existingCourse.Progress = course.Progress;
-
-                await _context.SaveChangesAsync();
 
                 return NoContent();
             }
@@ -105,10 +87,7 @@ namespace Studyflow.Api.Controllers
             var userId = GetUserId();
             if (userId is not null)
             {
-                course.UserId = userId;
-
-                _context.Courses.Add(course);
-                await _context.SaveChangesAsync();
+                await _courseRepository.AddCourseAsync(course, userId);
 
                 return CreatedAtAction(
                     nameof(GetCourse),
@@ -126,19 +105,11 @@ namespace Studyflow.Api.Controllers
             var userId = GetUserId();
             if (userId is not null)
             {
-                var course = await _context.Courses
-                    .FirstOrDefaultAsync(course =>
-                        course.Id == id &&
-                        course.UserId == userId
-                    );
-
-                if (course == null)
+                var deleted = await _courseRepository.DeleteCourseAsync(id, userId);
+                if (!deleted)
                 {
                     return NotFound();
                 }
-
-                _context.Courses.Remove(course);
-                await _context.SaveChangesAsync();
 
                 return NoContent();
             }

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Studyflow.Api.Models;
+using Studyflow.Api.Repositories;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +24,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(
         AppDbContext.GetConnectionString(builder.Configuration)
     ));
+
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 
 builder.Services.AddAuthorization();
 
