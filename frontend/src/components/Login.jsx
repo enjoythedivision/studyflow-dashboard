@@ -43,11 +43,6 @@ export default function Login({ onLogin }) {
         </p>
       }
     >
-      <aside className="auth__demo" aria-label="Demo credentials">
-        <p className="auth__demo-title">Demo credentials</p>
-        <p>Email: <code>user.demo@studyflow.test</code></p>
-        <p>Password: <code>TestUser1!</code></p>
-      </aside>
       <form className="auth-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="email">Email</label>
@@ -55,6 +50,7 @@ export default function Login({ onLogin }) {
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             placeholder="you@example.com"
             value={formData.email}
             onChange={handleChange}
@@ -68,6 +64,7 @@ export default function Login({ onLogin }) {
             type="password"
             id="password"
             name="password"
+            autoComplete="current-password"
             placeholder="Your password"
             value={formData.password}
             onChange={handleChange}
@@ -79,6 +76,11 @@ export default function Login({ onLogin }) {
           {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
+      <aside className="auth__demo" aria-label="Demo credentials">
+        <p className="auth__demo-title">Demo credentials</p>
+        <p>Email: <code>user.demo@studyflow.test</code></p>
+        <p>Password: <code>TestUser1!</code></p>
+      </aside>
     </AuthCard>
   );
 }

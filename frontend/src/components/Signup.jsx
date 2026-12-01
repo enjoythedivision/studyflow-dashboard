@@ -53,6 +53,7 @@ export default function Signup() {
             type="email"
             id="signup-email"
             name="email"
+            autoComplete="email"
             placeholder="you@example.com"
             value={formData.email}
             onChange={handleChange}
@@ -66,6 +67,7 @@ export default function Signup() {
             type="password"
             id="signup-password"
             name="password"
+            autoComplete="new-password"
             placeholder="Choose a password"
             value={formData.password}
             onChange={handleChange}
