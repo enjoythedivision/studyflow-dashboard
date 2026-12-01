@@ -55,7 +55,7 @@ export async function login(email, password) {
 }
 
 export async function getCurrentUser() {
-  const response = await fetch(`${API_URL}/manage/info`, {
+  const response = await authFetch(`${API_URL}/manage/info`, {
     headers: getAuthHeaders(),
   });
 
@@ -64,6 +64,17 @@ export async function getCurrentUser() {
   }
 
   return response.json();
+}
+
+export async function authFetch(url, options) {
+  const response = await fetch(url, options);
+
+  if (response.status === 401) {
+    logout();
+    throw new Error("Session expired, please log in again.");
+    }
+
+  return response;
 }
 
 export async function logout() {

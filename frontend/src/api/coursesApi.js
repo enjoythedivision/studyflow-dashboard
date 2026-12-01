@@ -1,4 +1,4 @@
-import { getAuthHeaders } from "./authApi";
+import { getAuthHeaders, authFetch } from "./authApi";
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5067")
   .trim()
@@ -6,7 +6,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:5067")
 const API_URL = `${API_BASE_URL}/api/Courses`;
 
 export async function getCourses() {
-  const response = await fetch(API_URL, {
+  const response = await authFetch(API_URL, {
     headers: getAuthHeaders(),
   });
 
@@ -18,7 +18,7 @@ export async function getCourses() {
 }
 
 export async function addCourse(course) {
-  const response = await fetch(API_URL, {
+  const response = await authFetch(API_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -33,7 +33,7 @@ export async function addCourse(course) {
 }
 
 export async function updateCourse(courseToEdit) {
-  const response = await fetch(`${API_URL}/${courseToEdit.id}`, {
+  const response = await authFetch(`${API_URL}/${courseToEdit.id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -48,7 +48,7 @@ export async function updateCourse(courseToEdit) {
 }
 
 export async function deleteCourse(id) {
-  const response = await fetch(`${API_URL}/${id}`, {
+  const response = await authFetch(`${API_URL}/${id}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
