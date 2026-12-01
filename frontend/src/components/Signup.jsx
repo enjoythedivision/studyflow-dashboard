@@ -22,8 +22,7 @@ export default function Signup() {
       alert("Account created successfully! Please log in.");
       navigate("/login");
     } catch (error) {
-      console.error(error);
-      alert("Error creating account. Please try again.");
+      alert(error.message);
     } finally {
       setLoading(false);
     }
