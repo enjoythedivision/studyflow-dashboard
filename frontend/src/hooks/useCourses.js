@@ -32,7 +32,7 @@ export default function useCourses(user) {
         const data = await getCourses();
         setCourses(data);
       } catch (error) {
-        setError("Could not load your courses.");
+        setError(error.message);
         console.error(error);
       } finally {
         setIsLoading(false);
@@ -107,9 +107,10 @@ export default function useCourses(user) {
 
       message = "Course added successfully.";
     } catch (error) {
-      message = wasAdded
-        ? "Course added, but the list could not be refreshed. Please reload the page."
-        : "Failed to add course.";
+      message = error.message;
+      if (wasAdded && error.status !== 401) {
+        message = "Course added, but the list could not be refreshed. Please reload the page.";
+      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -145,9 +146,10 @@ export default function useCourses(user) {
       await refreshCourses();
       message = "Course updated successfully.";
     } catch (error) {
-      message = wasUpdated
-        ? "Course updated, but the list could not be refreshed. Please reload the page."
-        : "Failed to update course.";
+      message = error.message;
+      if (wasUpdated && error.status !== 401) {
+        message = "Course updated, but the list could not be refreshed. Please reload the page.";
+      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -173,9 +175,10 @@ export default function useCourses(user) {
       await refreshCourses();
       message = "Course deleted successfully.";
     } catch (error) {
-      message = wasDeleted
-        ? "Course deleted, but the list could not be refreshed. Please reload the page."
-        : "Failed to delete course.";
+      message = error.message;
+      if (wasDeleted && error.status !== 401) {
+        message = "Course deleted, but the list could not be refreshed. Please reload the page.";
+      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -202,13 +205,20 @@ export default function useCourses(user) {
         }
       }
     } catch (error) {
-      message = "Failed to clear all courses. Some courses may remain.";
+      message = error.message;
+      if (error.status !== 401) {
+        message += ". Some courses may remain.";
+      }
       console.error(error);
     } finally {
       try {
         await refreshCourses();
       } catch (error) {
-        message += " The list could not be refreshed. Please reload the page.";
+        if (error.status === 401) {
+          message = error.message;
+        } else {
+          message += " The list could not be refreshed. Please reload the page.";
+        }
         console.error(error);
       } finally {
         setIsSaving(false);

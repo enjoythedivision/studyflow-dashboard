@@ -16,7 +16,6 @@ export default function Login({ onLogin }) {
     try {
       setLoading(true);
       await onLogin(formData.email, formData.password);
-      alert("Hello!");
       navigate("/");
     } catch (error) {
       console.error(error);
