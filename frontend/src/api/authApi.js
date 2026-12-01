@@ -70,7 +70,8 @@ export async function authFetch(url, options) {
   const response = await fetch(url, options);
 
   if (response.status === 401) {
-    logout();
+    await logout();
+    window.dispatchEvent(new Event("session-expired"));
     throw new Error("Session expired, please log in again.");
     }
 

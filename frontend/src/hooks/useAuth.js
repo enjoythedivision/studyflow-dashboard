@@ -22,6 +22,18 @@ export default function useAuth() {
     loadCurrentUser();
   }, []);
 
+  useEffect(() => {
+    function handleSessionExpired() {
+      setUser(null);
+    }
+
+    window.addEventListener("session-expired", handleSessionExpired);
+
+    return () => {
+      window.removeEventListener("session-expired", handleSessionExpired);
+    };
+  }, []);
+
   async function handleLogin(email, password) {
     await login(email, password);
     const currentUser = await getCurrentUser();
