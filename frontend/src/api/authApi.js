@@ -27,7 +27,12 @@ export async function register(email, password) {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create account");
+    const data = await response.json();
+    const message = data.errors
+      ? Object.values(data.errors).flat().join("\n")
+      : "Failed to create account.";
+
+    throw new Error(message);
   }
 }
 
