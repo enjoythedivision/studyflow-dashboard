@@ -60,6 +60,7 @@ export default function useCourses(user) {
   async function refreshCourses() {
     const data = await getCourses();
     setCourses(data);
+    setError("");
   }
 
   function validateCourseTitle() {
@@ -96,21 +97,16 @@ export default function useCourses(user) {
     if (!validateCourseTitle()) return;
 
     setIsSaving(true);
-    let wasAdded = false;
     let message;
 
     try {
       await addCourse(course);
-      wasAdded = true;
       resetCourseForm();
       await refreshCourses();
 
       message = "Course added successfully.";
     } catch (error) {
       message = error.message;
-      if (wasAdded && error.status !== 401) {
-        message = "Course added, but the list could not be refreshed. Please reload the page.";
-      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -136,20 +132,15 @@ export default function useCourses(user) {
     if (!validateCourseTitle()) return;
 
     setIsSaving(true);
-    let wasUpdated = false;
     let message;
 
     try {
       await updateCourse(course);
-      wasUpdated = true;
       resetCourseForm();
       await refreshCourses();
       message = "Course updated successfully.";
     } catch (error) {
       message = error.message;
-      if (wasUpdated && error.status !== 401) {
-        message = "Course updated, but the list could not be refreshed. Please reload the page.";
-      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -163,12 +154,10 @@ export default function useCourses(user) {
     if (isSaving || isLoading) return;
 
     setIsSaving(true);
-    let wasDeleted = false;
     let message;
 
     try {
       await deleteCourse(id);
-      wasDeleted = true;
       if (editingId === id) {
         resetCourseForm();
       }
@@ -176,9 +165,6 @@ export default function useCourses(user) {
       message = "Course deleted successfully.";
     } catch (error) {
       message = error.message;
-      if (wasDeleted && error.status !== 401) {
-        message = "Course deleted, but the list could not be refreshed. Please reload the page.";
-      }
       console.error(error);
     } finally {
       setIsSaving(false);
@@ -206,19 +192,12 @@ export default function useCourses(user) {
       }
     } catch (error) {
       message = error.message;
-      if (error.status !== 401) {
-        message += ". Some courses may remain.";
-      }
       console.error(error);
     } finally {
       try {
         await refreshCourses();
       } catch (error) {
-        if (error.status === 401) {
-          message = error.message;
-        } else {
-          message += " The list could not be refreshed. Please reload the page.";
-        }
+        message = error.message;
         console.error(error);
       } finally {
         setIsSaving(false);

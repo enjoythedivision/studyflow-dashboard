@@ -19,7 +19,7 @@ export default function Login({ onLogin }) {
       navigate("/");
     } catch (error) {
       console.error(error);
-      alert("Login failed. Please try again.");
+      alert(error.message);
     } finally {
       setLoading(false);
     }

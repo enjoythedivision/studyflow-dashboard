@@ -47,7 +47,7 @@ export default function useAuth() {
       setUser(null);
       navigate("/login");
     } catch (error) {
-      alert("Failed to log out.");
+      alert(error.message);
       console.error(error);
     }
   }
