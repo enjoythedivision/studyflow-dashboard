@@ -3,7 +3,6 @@ using Studyflow.Api.Models;
 using Studyflow.Api.Repositories;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -83,20 +82,6 @@ app.UseAuthorization();
 
 app.MapIdentityApi<IdentityUser>();
 
-app.MapPost("/logout", async (
-    SignInManager<IdentityUser> signInManager,
-    [FromBody] object empty) =>
-{
-    if (empty is not null)
-    {
-        await signInManager.SignOutAsync();
-        return Results.Ok();
-    }
-
-    return Results.Unauthorized();
-})
-
-.RequireAuthorization();
 app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
