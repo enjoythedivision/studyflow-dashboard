@@ -13,6 +13,7 @@ export default function useCourses(user) {
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [formError, setFormError] = useState("");
+  const [message, setMessage] = useState("");
 
   // Course form state
   const [course, setCourse] = useState({
@@ -27,12 +28,14 @@ export default function useCourses(user) {
     async function loadCourses() {
       setIsLoading(true);
       setError("");
+      setMessage("");
 
       try {
         const data = await getCourses();
         setCourses(data);
       } catch (error) {
         setError(error.message);
+        setMessage(error.message);
         console.error(error);
       } finally {
         setIsLoading(false);
@@ -93,26 +96,22 @@ export default function useCourses(user) {
     e.preventDefault();
 
     if (isSaving || isLoading) return;
-
     if (!validateCourseTitle()) return;
 
+    setMessage("");
     setIsSaving(true);
-    let message;
 
     try {
       await addCourse(course);
       resetCourseForm();
       await refreshCourses();
-
-      message = "Course added successfully.";
+      setMessage("Course added successfully.");
     } catch (error) {
-      message = error.message;
+      setMessage(error.message);
       console.error(error);
     } finally {
       setIsSaving(false);
     }
-
-    alert(message);
   };
 
   //Update Course
@@ -131,30 +130,28 @@ export default function useCourses(user) {
 
     if (!validateCourseTitle()) return;
 
+    setMessage("");
     setIsSaving(true);
-    let message;
 
     try {
       await updateCourse(course);
       resetCourseForm();
       await refreshCourses();
-      message = "Course updated successfully.";
+      setMessage("Course updated successfully.");
     } catch (error) {
-      message = error.message;
+      setMessage(error.message);
       console.error(error);
     } finally {
       setIsSaving(false);
     }
-
-    alert(message);
   };
 
   //Delete Course
   const handleDeleteCourse = async (id) => {
     if (isSaving || isLoading) return;
 
+    setMessage("");
     setIsSaving(true);
-    let message;
 
     try {
       await deleteCourse(id);
@@ -162,23 +159,21 @@ export default function useCourses(user) {
         resetCourseForm();
       }
       await refreshCourses();
-      message = "Course deleted successfully.";
+      setMessage("Course deleted successfully.");
     } catch (error) {
-      message = error.message;
+      setMessage(error.message);
       console.error(error);
     } finally {
       setIsSaving(false);
     }
-
-    alert(message);
   };
 
   //Clear All
   const handleClearCourses = async () => {
     if (isSaving || isLoading) return;
 
+    setMessage("");
     setIsSaving(true);
-    let message = "All courses cleared successfully.";
 
     try {
       const coursesToDelete = await getCourses();
@@ -190,21 +185,20 @@ export default function useCourses(user) {
           resetCourseForm();
         }
       }
+      setMessage("All courses cleared successfully.");
     } catch (error) {
-      message = error.message;
+      setMessage(error.message);
       console.error(error);
     } finally {
       try {
         await refreshCourses();
       } catch (error) {
-        message = error.message;
+        setMessage(error.message);
         console.error(error);
       } finally {
         setIsSaving(false);
       }
     }
-
-    alert(message);
   };
 
   return {
@@ -215,6 +209,7 @@ export default function useCourses(user) {
     isSaving,
     formError,
     error,
+    message,
     handleChange,
     handleAddCourse,
     handleEditCourse,

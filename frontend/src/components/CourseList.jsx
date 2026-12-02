@@ -27,11 +27,7 @@ export default function CourseList({
           <p className="course-list__empty" role="status">
             Loading courses…
           </p>
-        ) : error ? (
-          <p className="course-list__empty" role="alert">
-            {error}
-          </p>
-        ) : courses.length > 0 ? (
+        ) : error ? null : courses.length > 0 ? (
           courses.map((course) => (
             <CourseCard
               key={course.id}

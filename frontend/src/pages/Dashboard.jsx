@@ -16,6 +16,7 @@ export default function Dashboard({ user, onLogout }) {
     isSaving,
     formError,
     error,
+    message,
     handleChange,
     handleAddCourse,
     handleEditCourse,
@@ -45,6 +46,12 @@ export default function Dashboard({ user, onLogout }) {
           overallProgress={overallProgress}
           completedCourses={completedCourses}
         />
+
+        {message && (
+          <p className="feedback-message" role="status">
+            {message}
+          </p>
+        )}
 
         <div className="dashboard-content">
           <section className="form-section">
