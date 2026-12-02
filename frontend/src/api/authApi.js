@@ -49,7 +49,10 @@ export async function login(email, password) {
   });
 
   if (!response.ok) {
-    throw new Error("Invalid email or password");
+    if (response.status === 401) {
+      throw new Error("Invalid email or password");
+    }
+    throw new Error("Couldn't log in. Please try again later.");
   }
 
   const data = await response.json();
