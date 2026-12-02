@@ -41,15 +41,9 @@ export default function useAuth() {
   }
 
   function handleLogout() {
-    try {
-      logout();
-      alert("Log out successful. Redirecting...");
-      setUser(null);
-      navigate("/login");
-    } catch (error) {
-      alert(error.message);
-      console.error(error);
-    }
+    logout();
+    setUser(null);
+    navigate("/login");
   }
 
   return { user, isLoadingUser, handleLogin, handleLogout };

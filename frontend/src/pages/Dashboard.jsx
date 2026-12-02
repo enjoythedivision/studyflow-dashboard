@@ -8,7 +8,6 @@ import Sidebar from "../components/Sidebar";
 
 export default function Dashboard({ user, onLogout }) {
   const [search, setSearch] = useState("");
-
   const {
     courses,
     course,
