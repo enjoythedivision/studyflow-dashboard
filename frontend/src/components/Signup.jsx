@@ -73,11 +73,15 @@ export default function Signup() {
             required
           />
         </div>
-        {errorMessage && <div className="error-message">{errorMessage}</div>}
         <button className="submit-btn" type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Sign up"}
         </button>
       </form>
+      {errorMessage && (
+        <p className="error-message" role="alert">
+          {errorMessage}
+        </p>
+      )}
     </AuthCard>
   );
 }
