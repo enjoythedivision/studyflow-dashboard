@@ -5,7 +5,6 @@ export default function CourseList({
   search,
   isLoading,
   isSaving,
-  error,
   onEdit,
   onDelete,
   onClear,
@@ -15,7 +14,7 @@ export default function CourseList({
       <div className="course-list__header">
         <h2>My Courses</h2>
 
-        {!isLoading && !error && courses.length > 0 && (
+        {!isLoading && courses !== null && courses.length > 0 && (
           <button type="button" className="clear-btn" onClick={onClear} disabled={isSaving}>
             Clear all
           </button>
@@ -27,7 +26,7 @@ export default function CourseList({
           <p className="course-list__empty" role="status">
             Loading courses…
           </p>
-        ) : error ? null : courses.length > 0 ? (
+        ) : courses === null ? null : courses.length > 0 ? (
           courses.map((course) => (
             <CourseCard
               key={course.id}

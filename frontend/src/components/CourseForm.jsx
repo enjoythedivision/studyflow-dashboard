@@ -1,7 +1,6 @@
 export default function CourseForm({
   course,
   editingId,
-  formError,
   isSaving,
   isLoading,
   handleChange,
@@ -103,11 +102,6 @@ export default function CourseForm({
           disabled={isBusy}
         />
       </div>
-      {formError && (
-        <p className="course-form__error" role="alert">
-          {formError}
-        </p>
-      )}
       <div className="course-form__actions">
         <button className="submit-btn" type="submit" disabled={isBusy}>
           {submitLabel}

@@ -7,12 +7,10 @@ import {
 } from "../api/coursesApi";
 
 export default function useCourses(user) {
-  const [courses, setCourses] = useState([]);
+  const [courses, setCourses] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
-  const [formError, setFormError] = useState("");
   const [message, setMessage] = useState("");
 
   // Course form state
@@ -27,14 +25,13 @@ export default function useCourses(user) {
   useEffect(() => {
     async function loadCourses() {
       setIsLoading(true);
-      setError("");
+      setCourses(null);
       setMessage("");
 
       try {
         const data = await getCourses();
         setCourses(data);
       } catch (error) {
-        setError(error.message);
         setMessage(error.message);
         console.error(error);
       } finally {
@@ -49,7 +46,7 @@ export default function useCourses(user) {
 
   //Helper function for clearing form state
   function resetCourseForm() {
-    setFormError("");
+    setMessage("");
     setCourse({
       title: "",
       progress: 0,
@@ -63,16 +60,15 @@ export default function useCourses(user) {
   async function refreshCourses() {
     const data = await getCourses();
     setCourses(data);
-    setError("");
   }
 
   function validateCourseTitle() {
     if (!course.title.trim()) {
-      setFormError("Please enter a course title.");
+      setMessage("Please enter a course title.");
       return false;
     }
 
-    setFormError("");
+    setMessage("");
     return true;
   }
 
@@ -80,9 +76,7 @@ export default function useCourses(user) {
   const handleChange = (e) => {
     if (isSaving) return;
 
-    if (e.target.name === "title" && e.target.value.trim()) {
-      setFormError("");
-    }
+    setMessage("");
 
     setCourse({
       ...course,
@@ -118,7 +112,7 @@ export default function useCourses(user) {
   const handleEditCourse = (courseToEdit) => {
     if (isSaving) return;
 
-    setFormError("");
+    setMessage("");
     setCourse(courseToEdit);
     setEditingId(courseToEdit.id);
   };
@@ -207,8 +201,6 @@ export default function useCourses(user) {
     editingId,
     isLoading,
     isSaving,
-    formError,
-    error,
     message,
     handleChange,
     handleAddCourse,

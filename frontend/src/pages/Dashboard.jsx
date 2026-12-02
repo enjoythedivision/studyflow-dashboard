@@ -14,8 +14,6 @@ export default function Dashboard({ user, onLogout }) {
     editingId,
     isLoading,
     isSaving,
-    formError,
-    error,
     message,
     handleChange,
     handleAddCourse,
@@ -26,8 +24,8 @@ export default function Dashboard({ user, onLogout }) {
     resetCourseForm
   } = useCourses(user);
 
-  const filteredCourses = filterCourses(courses, search);
-  const { overallProgress, completedCourses } = getCourseStats(courses);
+  const filteredCourses = courses === null ? null : filterCourses(courses, search);
+  const { overallProgress, completedCourses } = getCourseStats(courses ?? []);
 
   return (
     <div className="dashboard-layout">
@@ -42,7 +40,7 @@ export default function Dashboard({ user, onLogout }) {
           onChange={(e) => setSearch(e.target.value)}
         />
         <StatsSection
-          courses={courses}
+          courses={courses ?? []}
           overallProgress={overallProgress}
           completedCourses={completedCourses}
         />
@@ -62,7 +60,6 @@ export default function Dashboard({ user, onLogout }) {
               handleUpdateCourse={handleUpdateCourse}
               editingId={editingId}
               isSaving={isSaving}
-              formError={formError}
               isLoading={isLoading}
               resetCourseForm={resetCourseForm}
             />
@@ -73,7 +70,6 @@ export default function Dashboard({ user, onLogout }) {
             search={search}
             isLoading={isLoading}
             isSaving={isSaving}
-            error={error}
             onDelete={handleDeleteCourse}
             onEdit={handleEditCourse}
             onClear={handleClearCourses}
