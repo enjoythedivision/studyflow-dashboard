@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.AspNetCore.WebUtilities;
 using Npgsql;
 namespace Studyflow.Api.Models;
@@ -52,22 +51,5 @@ public class AppDbContext : IdentityDbContext<IdentityUser>
                 ? setting.ToString().Replace("-", "") : setting.ToString();
         }
         return connection.ConnectionString;
-    }
-}
-
-// EF commands can create migrations without starting the API.
-public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
-{
-    public AppDbContext CreateDbContext(string[] args)
-    {
-        var configuration = new ConfigurationBuilder()
-            .AddJsonFile("appsettings.json", optional: true)
-            .AddJsonFile("appsettings.Development.json", optional: true)
-            .AddUserSecrets<AppDbContextFactory>(optional: true)
-            .AddEnvironmentVariables()
-            .Build();
-        return new AppDbContext(new DbContextOptionsBuilder<AppDbContext>()
-            .UseNpgsql(AppDbContext.GetConnectionString(configuration))
-            .Options);
     }
 }
