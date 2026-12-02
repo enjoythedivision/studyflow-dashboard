@@ -5,9 +5,8 @@ import { register } from "../api/authApi";
 
 export default function Signup() {
   const navigate = useNavigate();
-
   const [loading, setLoading] = useState(false);
-
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -15,6 +14,7 @@ export default function Signup() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setErrorMessage("");
 
     try {
       setLoading(true);
@@ -22,7 +22,7 @@ export default function Signup() {
       alert("Account created successfully! Please log in.");
       navigate("/login");
     } catch (error) {
-      alert(error.message);
+      setErrorMessage(error.message);
     } finally {
       setLoading(false);
     }
@@ -73,7 +73,7 @@ export default function Signup() {
             required
           />
         </div>
-
+        {errorMessage && <div className="error-message">{errorMessage}</div>}
         <button className="submit-btn" type="submit" disabled={loading}>
           {loading ? "Creating account..." : "Sign up"}
         </button>

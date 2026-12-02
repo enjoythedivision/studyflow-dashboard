@@ -5,6 +5,7 @@ import AuthCard from "./AuthCard";
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -12,6 +13,7 @@ export default function Login({ onLogin }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    setErrorMessage("");
 
     try {
       setLoading(true);
@@ -19,7 +21,7 @@ export default function Login({ onLogin }) {
       navigate("/");
     } catch (error) {
       console.error(error);
-      alert(error.message);
+      setErrorMessage(error.message);
     } finally {
       setLoading(false);
     }
@@ -75,10 +77,19 @@ export default function Login({ onLogin }) {
           {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
+      {errorMessage && (
+        <p className="error-message" role="alert">
+          {errorMessage}
+        </p>
+      )}
       <aside className="auth__demo" aria-label="Demo credentials">
         <p className="auth__demo-title">Demo credentials</p>
-        <p>Email: <code>user.demo@studyflow.test</code></p>
-        <p>Password: <code>TestUser1!</code></p>
+        <p>
+          Email: <code>user.demo@studyflow.test</code>
+        </p>
+        <p>
+          Password: <code>TestUser1!</code>
+        </p>
       </aside>
     </AuthCard>
   );
