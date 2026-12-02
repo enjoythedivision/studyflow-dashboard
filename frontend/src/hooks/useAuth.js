@@ -40,9 +40,9 @@ export default function useAuth() {
     setUser(currentUser);
   }
 
-  async function handleLogout() {
+  function handleLogout() {
     try {
-      await logout();
+      logout();
       alert("Log out successful. Redirecting...");
       setUser(null);
       navigate("/login");

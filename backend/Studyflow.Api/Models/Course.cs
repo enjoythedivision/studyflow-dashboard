@@ -13,7 +13,6 @@ public class Course
 
     public string? Notes { get; set; }
 
-    [JsonConverter(typeof(JsonStringEnumConverter))]
     public Difficulty Difficulty { get; set; }
 
     [Range(0, 100)]

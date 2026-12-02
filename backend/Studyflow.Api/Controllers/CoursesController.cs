@@ -20,8 +20,7 @@ namespace Studyflow.Api.Controllers
 
         private string? GetUserId()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            return userId;
+            return User.FindFirstValue(ClaimTypes.NameIdentifier);
         }
 
         // GET: api/Courses
@@ -29,11 +28,12 @@ namespace Studyflow.Api.Controllers
         public async Task<ActionResult<IEnumerable<Course>>> GetCourses()
         {
             var userId = GetUserId();
-            if (userId is not null)
+            if (userId == null)
             {
-                return await _courseRepository.GetCoursesAsync(userId);
+                return Unauthorized();
             }
-            else return Unauthorized();
+
+            return await _courseRepository.GetCoursesAsync(userId);
         }
 
         // GET: api/Courses/5
@@ -41,18 +41,19 @@ namespace Studyflow.Api.Controllers
         public async Task<ActionResult<Course>> GetCourse(int id)
         {
             var userId = GetUserId();
-            if (userId is not null)
+            if (userId == null)
             {
-                var course = await _courseRepository.GetCourseAsync(id, userId);
-
-                if (course == null)
-                {
-                    return NotFound();
-                }
-
-                return course;
+                return Unauthorized();
             }
-            else return Unauthorized();
+
+            var course = await _courseRepository.GetCourseAsync(id, userId);
+
+            if (course == null)
+            {
+                return NotFound();
+            }
+
+            return course;
         }
 
         // PUT: api/Courses/5
@@ -66,17 +67,18 @@ namespace Studyflow.Api.Controllers
             }
 
             var userId = GetUserId();
-            if (userId is not null)
+            if (userId == null)
             {
-                var updated = await _courseRepository.UpdateCourseAsync(course, userId);
-                if (!updated)
-                {
-                    return NotFound();
-                }
-
-                return NoContent();
+                return Unauthorized();
             }
-            else return Unauthorized();
+
+            var updated = await _courseRepository.UpdateCourseAsync(course, userId);
+            if (!updated)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
         }
 
         // POST: api/Courses
@@ -85,17 +87,18 @@ namespace Studyflow.Api.Controllers
         public async Task<ActionResult<Course>> PostCourse(Course course)
         {
             var userId = GetUserId();
-            if (userId is not null)
+            if (userId == null)
             {
-                await _courseRepository.AddCourseAsync(course, userId);
-
-                return CreatedAtAction(
-                    nameof(GetCourse),
-                    new { id = course.Id },
-                    course
-                );
+                return Unauthorized();
             }
-            else return Unauthorized();
+
+            await _courseRepository.AddCourseAsync(course, userId);
+
+            return CreatedAtAction(
+                nameof(GetCourse),
+                new { id = course.Id },
+                course
+            );
         }
 
         // DELETE: api/Courses/5
@@ -103,17 +106,18 @@ namespace Studyflow.Api.Controllers
         public async Task<IActionResult> DeleteCourse(int id)
         {
             var userId = GetUserId();
-            if (userId is not null)
+            if (userId == null)
             {
-                var deleted = await _courseRepository.DeleteCourseAsync(id, userId);
-                if (!deleted)
-                {
-                    return NotFound();
-                }
-
-                return NoContent();
+                return Unauthorized();
             }
-            else return Unauthorized();
+
+            var deleted = await _courseRepository.DeleteCourseAsync(id, userId);
+            if (!deleted)
+            {
+                return NotFound();
+            }
+
+            return NoContent();
         }
     }
 }
