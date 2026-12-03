@@ -14,4 +14,3 @@ test('removes access token from localStorage on logout', () => {
 
     assert.strictEqual(token, null);
 })
-

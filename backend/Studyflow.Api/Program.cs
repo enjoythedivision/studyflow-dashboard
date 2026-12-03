@@ -58,7 +58,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-if (!EF.IsDesignTime)
+if (!EF.IsDesignTime && !app.Environment.IsEnvironment("Testing"))
 {
     using var scope = app.Services.CreateScope();
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -86,3 +86,5 @@ app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.Run();
+
+public partial class Program { }
