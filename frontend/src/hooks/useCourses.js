@@ -68,7 +68,6 @@ export default function useCourses(user) {
       return false;
     }
 
-    setMessage("");
     return true;
   }
 
@@ -166,32 +165,36 @@ export default function useCourses(user) {
   const handleClearCourses = async () => {
     if (isSaving || isLoading) return;
 
-    setMessage("");
-    setIsSaving(true);
+    const confirmed = window.confirm("Are you sure you want to delete all your courses?");
 
-    try {
-      const coursesToDelete = await getCourses();
+    if (confirmed) {
+      setMessage("");
+      setIsSaving(true);
 
-      for (const course of coursesToDelete) {
-        await deleteCourse(course.id);
-
-        if (editingId === course.id) {
-          resetCourseForm();
-        }
-      }
-      setMessage("All courses cleared successfully.");
-    } catch (error) {
-      setMessage(error.message);
-      console.error(error);
-    } finally {
       try {
-        await refreshCourses();
+        const coursesToDelete = await getCourses();
+
+        for (const course of coursesToDelete) {
+          await deleteCourse(course.id);
+
+          if (editingId === course.id) {
+            resetCourseForm();
+          }
+        }
+        setMessage("All courses cleared successfully.");
       } catch (error) {
         setMessage(error.message);
-        console.error(error);
       } finally {
-        setIsSaving(false);
+        try {
+          await refreshCourses();
+        } catch (error) {
+          setMessage(error.message);
+        } finally {
+          setIsSaving(false);
+        }
       }
+    } else {
+      return;
     }
   };
 

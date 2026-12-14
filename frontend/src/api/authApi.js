@@ -1,6 +1,4 @@
-const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5067")
-  .trim()
-  .replace(/\/+$/, "");
+import { API_BASE_URL } from "./apiConfig";
 
 export function getAuthHeaders() {
   const token = localStorage.getItem("accessToken");
@@ -15,7 +13,7 @@ export function getAuthHeaders() {
 }
 
 export async function register(email, password) {
-  const response = await fetch(`${API_URL}/register`, {
+  const response = await fetch(`${API_BASE_URL}/register`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -37,7 +35,7 @@ export async function register(email, password) {
 }
 
 export async function login(email, password) {
-  const response = await fetch(`${API_URL}/login?useCookies=false`, {
+  const response = await fetch(`${API_BASE_URL}/login?useCookies=false`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -63,7 +61,7 @@ export async function login(email, password) {
 }
 
 export async function getCurrentUser() {
-  const response = await authFetch(`${API_URL}/manage/info`, {
+  const response = await authFetch(`${API_BASE_URL}/manage/info`, {
     headers: getAuthHeaders(),
   });
 
