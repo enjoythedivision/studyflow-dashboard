@@ -1,6 +1,6 @@
 export function filterCourses(courses, search) {
   return courses.filter((course) =>
-    course.title.toLowerCase().includes(search.toLowerCase()),
+    course.title.toLowerCase().includes(search.toLowerCase().trim()),
   );
 }
 

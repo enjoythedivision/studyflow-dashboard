@@ -106,14 +106,16 @@ export default function CourseForm({
         <button className="submit-btn" type="submit" disabled={isBusy}>
           {submitLabel}
         </button>
-        <button
-          className="cancel-btn"
-          type="button"
-          onClick={resetCourseForm}
-          disabled={isBusy}
-        >
-          Cancel
-        </button>
+        {editingId && (
+          <button
+            className="cancel-btn"
+            type="button"
+            onClick={resetCourseForm}
+            disabled={isBusy}
+          >
+            Cancel
+          </button>
+        )}
       </div>
     </form>
   );
