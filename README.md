@@ -2,7 +2,7 @@
 
 StudyFlow is a full-stack application for organizing courses and tracking learning progress. Each course includes a title, difficulty level, progress percentage, and optional notes.
 
-[View the live demo](https://studyflow-dashboard-client.vercel.app)
+[View the live demo](https://studyflow-dashboard-client.vercel.app/login)
 
 #### Demo
 
